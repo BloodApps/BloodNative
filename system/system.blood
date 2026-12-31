@@ -18,10 +18,9 @@ pub service System {
     ///
     /// Only Android and iOS are asked so far: every other system, macOS included, gives an
     /// empty string. Android gives the language of the device, not one the user chose for
-    /// this app alone. iOS is meant to give the first of the languages the user prefers for
-    /// the app. A tag longer than 64 bytes gives an empty string, too.
+    /// this app alone. iOS gives the first of the languages the user prefers. A tag longer than 64 bytes gives an empty string, too.
     ///
-    /// The Android answer is checked in an emulator. The iOS one has not been run yet.
+    /// Both answers are checked in an emulator and a simulator, not on real devices.
     fn language() -> str
 }
 
@@ -50,7 +49,7 @@ test "the double answers with its tag" {
 }
 
 // The answers of Android and iOS need an emulator or a simulator: the jobs in
-// .github/workflows/mobile.yml are there to check them.
+// .github/workflows/mobile.yml check them.
 @target(os: "linux")
 test "a system without an answer gives an empty language" {
     provide { SystemC, System.Native } {

@@ -26,7 +26,6 @@ static uint32_t put(uint8_t *out, size_t cap, const char *text) {
 // Writes the system language as a BCP 47 tag into `out`, which holds `cap` bytes, and
 // returns the length written. Returns 0 if the language is unknown or does not fit.
 // On iOS the app that links this has to link CoreFoundation.
-// Safe to call from several threads.
 uint32_t bn_system_language(uint8_t *out, size_t cap) {
 #ifdef __ANDROID__
     // The language the user chose, else the one the device shipped with.

@@ -17,12 +17,12 @@ It is for people who write apps in [Blood](https://blood-lang.org/) ([source](ht
 
 ## Systems
 
-The packages are meant for Linux, Windows, macOS, Android and iOS. `./check.sh` runs on Linux and Windows. macOS is [left out for now](https://github.com/BloodApps/BloodApps.github.io/issues/44). [Separate jobs](.github/workflows/mobile.yml) are there to try the language call on phones:
+The packages are meant for Linux, Windows, macOS, Android and iOS. `./check.sh` runs on Linux and Windows. macOS is [left out for now](https://github.com/BloodApps/BloodApps.github.io/issues/44). [Separate jobs](.github/workflows/mobile.yml) try the language call on phones:
 
 | System | `system.System.language()` |
 |---|---|
-| Android | answers correctly in an emulator; not tried on a real device |
-| iOS | written, but not run yet, so it is not known to work |
+| Android | reads the language setting correctly in an emulator; not tried on a real device |
+| iOS | answers correctly in the Simulator; not tried on a real device. The app has to link CoreFoundation |
 | Linux, Windows, macOS | not written yet: gives an empty string |
 
 ## What it cannot do yet
