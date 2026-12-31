@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blood:
+    name: blood (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS is left out for now, see https://github.com/BloodApps/BloodApps.github.io/issues/44
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check, lint and test
+        shell: bash
+        run: ./check.sh

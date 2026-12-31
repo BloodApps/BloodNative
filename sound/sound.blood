@@ -1,0 +1,9 @@
+// Playing and recording sound.
+//
+// Empty for now: there is nothing to call yet.
+namespace sound
+
+// `check.sh` refuses a file without a definition. Replace this with the first real test.
+test "sound builds" {
+    assert true
+}
