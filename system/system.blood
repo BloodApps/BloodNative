@@ -16,11 +16,16 @@ pub extern service SystemC {
 pub service System {
     /// The language of the system as a BCP 47 tag such as `de-DE`, empty if unknown.
     ///
-    /// Only Android answers so far: every other system gives an empty string.
+    /// Only Android and iOS answer so far: every other system, macOS included, gives an
+    /// empty string. Android gives the language of the device, and iOS the first of the
+    /// languages the user prefers for the app. A tag longer than 64 bytes gives an empty
+    /// string, too.
     fn language() -> str
 }
 
 /// The `System` of the machine the program runs on. It needs `SystemC`.
+///
+/// An iOS app that links a library with this has to link CoreFoundation itself.
 pub layer System.Native: System needs { SystemC } {
     fn language() -> str {
         let buf: [u8; 64] = [0; 64]
@@ -42,7 +47,8 @@ test "the double answers with its tag" {
     }
 }
 
-// Android's answer needs a device: the job in .github/workflows/mobile.yml checks it.
+// The answers of Android and iOS need a device or a simulator: the jobs in
+// .github/workflows/mobile.yml check them.
 @target(os: "linux")
 test "a system without an answer gives an empty language" {
     provide { SystemC, System.Native } {
