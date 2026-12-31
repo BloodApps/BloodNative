@@ -1,5 +1,11 @@
 Package {
     name: "system"
-    // No access rights: the package has no code yet.
+    // No access rights: the package only asks the system, through its own C code.
     caps: []
+    // `common` is the only section Android and iOS builds read, and system.c splits them there.
+    // Keep `libs` and `frameworks` out of it: an iOS static library cannot carry them.
+    ffi: .Some { value: Ffi {
+        symbols: ["bn_system_*"]
+        common: Link { c_sources: ["system.c"] }
+    } }
 }

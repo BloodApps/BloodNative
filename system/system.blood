@@ -1,9 +1,51 @@
 // Asking the system about itself.
-//
-// Empty for now: there is nothing to call yet.
 namespace system
 
-// `check.sh` refuses a file without a definition. Replace this with the first real test.
-test "system builds" {
-    assert true
+/// The C functions in system.c, which `System.Native` calls.
+pub extern service SystemC {
+    /// Writes the system language into `out` and returns its length in bytes.
+    ///
+    /// Returns 0 and writes nothing if the language is unknown or longer than `out`.
+    /// Writes no closing NUL.
+    fn language_raw(mut out: [u8]) -> u32 = "bn_system_language"
+}
+
+/// What an app can ask the system about itself.
+///
+/// Provide `System.Native` in an app, and `System.Fixed` in a test.
+pub service System {
+    /// The language of the system as a BCP 47 tag such as `de-DE`, empty if unknown.
+    ///
+    /// Only Android answers so far: every other system gives an empty string.
+    fn language() -> str
+}
+
+/// The `System` of the machine the program runs on. It needs `SystemC`.
+pub layer System.Native: System needs { SystemC } {
+    fn language() -> str {
+        let buf: [u8; 64] = [0; 64]
+        let n = SystemC.language_raw(mut buf)
+        std.text.from_utf8_lossy(buf[0..n])
+    }
+}
+
+/// A test double for `System`: `language` is always `tag`.
+pub layer System.Fixed(tag: str): System {
+    fn language() -> str {
+        tag.clone()
+    }
+}
+
+test "the double answers with its tag" {
+    provide { System.Fixed("de-DE") } {
+        assert System.language() == "de-DE"
+    }
+}
+
+// Android's answer needs a device: the job in .github/workflows/mobile.yml checks it.
+@target(os: "linux")
+test "a system without an answer gives an empty language" {
+    provide { SystemC, System.Native } {
+        assert System.language() == ""
+    }
 }
