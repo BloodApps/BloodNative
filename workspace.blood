@@ -1,5 +1,5 @@
 Workspace {
-    members: ["sound", "secrets", "browser", "files", "system"]
+    members: ["sound", "secrets", "browser", "files", "system", "tests/probe"]
     // Pins the compiler version. setup.sh reads this line, too.
     toolchain: "0.0.28"
 }

@@ -5,7 +5,7 @@ It is for people who write apps in [Blood](https://blood-lang.org/) ([source](ht
 
 ## Status
 
-**Early stage: the packages are still empty.** You cannot do anything with them yet, and there is no release.
+**Early stage: there is one call so far.** `system.System.language()` asks for the language of the system, such as `de-DE`. The other packages are still empty, and there is no release.
 
 | Package | Meant for |
 |---|---|
@@ -13,11 +13,17 @@ It is for people who write apps in [Blood](https://blood-lang.org/) ([source](ht
 | [`secrets`](secrets) | keeping keys and passwords in the key store of the system |
 | [`browser`](browser) | the browser |
 | [`files`](files) | files and folders |
-| [`system`](system) | questions to the system |
+| [`system`](system) | questions to the system (so far: its language) |
 
 ## Systems
 
-The packages are meant for Linux, Windows, macOS, Android and iOS. So far the checks run on Linux and Windows only. macOS is [left out for now](https://github.com/BloodApps/BloodApps.github.io/issues/44), and nothing has been checked on Android or iOS.
+The packages are meant for Linux, Windows, macOS, Android and iOS. `./check.sh` runs on Linux and Windows. macOS is [left out for now](https://github.com/BloodApps/BloodApps.github.io/issues/44). [Separate jobs](.github/workflows/mobile.yml) try the language call on phones:
+
+| System | `system.System.language()` |
+|---|---|
+| Android | reads the language setting correctly in an emulator; not tried on a real device |
+| iOS | answers correctly in the Simulator; not tried on a real device. The app has to link CoreFoundation |
+| Linux, Windows, macOS | not written yet: gives an empty string |
 
 ## What it cannot do yet
 
@@ -25,6 +31,7 @@ The packages are meant for Linux, Windows, macOS, Android and iOS. So far the ch
 - It cannot store or read secrets.
 - It cannot open anything in a browser.
 - It cannot choose, read or write files and folders.
+- It cannot tell the language on Linux, Windows or macOS.
 
 ## Work on it
 
