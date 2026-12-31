@@ -2,7 +2,8 @@
 # Labels without "only here" are the same in every BloodApps repository. The original list is in
 # https://github.com/BloodApps/BloodApps.github.io/blob/main/.github/labels.yml
 # Changing this file does not change the labels on GitHub by itself.
-# Priority and status are no labels: GitHub has the field Priority and the issue status for them.
+# Priority, status and area are no labels: GitHub has the issue status and the fields Priority and Area
+# for them.
 
 # Type
 - name: "bug"
@@ -20,26 +21,6 @@
 - name: "idea"
   color: "F2CD78"
   description: "Recorded, not decided and not started"
-
-# Area, only here except tools
-- name: "area: sound"
-  color: "C5DEF5"
-  description: "The sound package"
-- name: "area: secrets"
-  color: "C5DEF5"
-  description: "The secrets package"
-- name: "area: browser"
-  color: "C5DEF5"
-  description: "The browser package"
-- name: "area: files"
-  color: "C5DEF5"
-  description: "The files package"
-- name: "area: system"
-  color: "C5DEF5"
-  description: "The system package"
-- name: "area: tools"
-  color: "C5DEF5"
-  description: "Build scripts, tests, CI and Git hooks"
 
 # Platform
 - name: "platform: linux"
