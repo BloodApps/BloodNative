@@ -1,0 +1,43 @@
+// The smallest path through Blood on a phone: a test host calls C, C calls Blood, Blood
+// asks `system`, and C below it asks the phone.
+namespace probe
+
+/// Writes the system language into `out` and returns its length in bytes.
+///
+/// Returns 0 and writes nothing if the language is unknown or longer than `out`.
+/// From C this is `uint32_t probe_language(uint8_t *out, size_t cap)`. It returns 0
+/// after a trap, too: check `blood_last_trap_code()` at once on the same thread.
+@export("probe_language")
+pub fn probe_language(mut out: [u8]) -> u32 {
+    provide { system.SystemC, system.System.Native } {
+        write_language(mut out)
+    }
+}
+
+priv fn write_language(mut out: [u8]) -> u32 needs { system.System } {
+    let tag = system.System.language()
+    let n = tag.len()
+    if n > out.len() {
+        return 0
+    }
+    for i in 0..n {
+        out[i] = tag.byte(i)
+    }
+    n.to_u32()
+}
+
+test "writes the language of the system" {
+    let out: [u8; 8] = [0; 8]
+    provide { system.System.Fixed("de-DE") } {
+        assert write_language(mut out) == 5
+    }
+    assert out[0..5] == b"de-DE"
+}
+
+test "writes nothing if the buffer is too small" {
+    let out: [u8; 4] = [0; 4]
+    provide { system.System.Fixed("de-DE") } {
+        assert write_language(mut out) == 0
+    }
+    assert out[0] == 0
+}
