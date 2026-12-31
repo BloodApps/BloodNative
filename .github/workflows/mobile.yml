@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Build the APK
         run: tests/android/build.sh
       - name: Enable KVM
@@ -53,6 +55,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       # Also builds for devices, which only shows that it compiles and links.
       - name: Build it and run it in the simulator
         run: tests/ios/run.sh
