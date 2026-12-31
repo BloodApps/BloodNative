@@ -1,0 +1,89 @@
+# The labels of this repository. Issue forms and dependabot.yml may only use names from this list.
+# Labels without "only here" are the same in every BloodApps repository. The original list is in
+# https://github.com/BloodApps/BloodApps.github.io/blob/main/.github/labels.yml
+# Changing this file does not change the labels on GitHub by itself.
+# Priority and status are no labels: GitHub has the field Priority and the issue status for them.
+
+# Type
+- name: "bug"
+  color: "D73A4A"
+  description: "Something does not work as it should"
+- name: "enhancement"
+  color: "A2EEEF"
+  description: "New feature or improvement"
+- name: "documentation"
+  color: "0075CA"
+  description: "README, docs or help texts"
+- name: "question"
+  color: "D876E3"
+  description: "Question, better asked in Discussions"
+- name: "idea"
+  color: "F2CD78"
+  description: "Recorded, not decided and not started"
+
+# Area, only here except tools
+- name: "area: sound"
+  color: "C5DEF5"
+  description: "The sound package"
+- name: "area: secrets"
+  color: "C5DEF5"
+  description: "The secrets package"
+- name: "area: browser"
+  color: "C5DEF5"
+  description: "The browser package"
+- name: "area: files"
+  color: "C5DEF5"
+  description: "The files package"
+- name: "area: system"
+  color: "C5DEF5"
+  description: "The system package"
+- name: "area: tools"
+  color: "C5DEF5"
+  description: "Build scripts, tests, CI and Git hooks"
+
+# Platform
+- name: "platform: linux"
+  color: "BFD4F2"
+  description: "Only happens on Linux"
+- name: "platform: windows"
+  color: "BFD4F2"
+  description: "Only happens on Windows"
+- name: "platform: macos"
+  color: "BFD4F2"
+  description: "Only happens on macOS"
+- name: "platform: android"
+  color: "BFD4F2"
+  description: "Only happens on Android"
+- name: "platform: ios"
+  color: "BFD4F2"
+  description: "Only happens on iOS"
+
+# Topic
+- name: "security"
+  color: "EE0701"
+  description: "Protects private data, users or the project"
+- name: "accessibility"
+  color: "F143AB"
+  description: "Barrier that affects people with disabilities"
+- name: "breaking change"
+  color: "B60205"
+  description: "Users have to change something after updating"
+- name: "dependencies"
+  color: "0366D6"
+  description: "Updates of libraries and actions"
+
+# Help
+- name: "good first issue"
+  color: "7057FF"
+  description: "Good for a first contribution"
+- name: "help wanted"
+  color: "008672"
+  description: "Contributors are welcome"
+
+# Closed without work
+- name: "duplicate"
+  color: "CFD3D7"
+  description: "Already reported in another issue"
+- name: "wontfix"
+  color: "FFFFFF"
+  description: "Will not be done, with a reason in the issue"
