@@ -57,4 +57,4 @@ Commit with your GitHub noreply address, shown in your [email settings](https://
 - Say what changed, why and how you checked it.
 - A change that users notice adds a line to [CHANGELOG.md](CHANGELOG.md) under `Unreleased`.
 
-CI must pass. **Only the maintainer merges**, always as a squash merge.
+CI must pass. A pull request is merged only after the maintainer's OK, even when every check is green. After that OK, the maintainer or the agent may squash-merge, once CI is green.
