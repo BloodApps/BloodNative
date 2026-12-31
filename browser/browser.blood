@@ -1,0 +1,9 @@
+// Opening pages in the browser.
+//
+// Empty for now: there is nothing to call yet.
+namespace browser
+
+// `check.sh` refuses a file without a definition. Replace this with the first real test.
+test "browser builds" {
+    assert true
+}

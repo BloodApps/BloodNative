@@ -1,0 +1,9 @@
+// Choosing and using files and folders.
+//
+// Empty for now: there is nothing to call yet.
+namespace files
+
+// `check.sh` refuses a file without a definition. Replace this with the first real test.
+test "files builds" {
+    assert true
+}

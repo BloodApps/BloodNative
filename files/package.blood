@@ -1,0 +1,5 @@
+Package {
+    name: "files"
+    // No access rights: the package has no code yet.
+    caps: []
+}

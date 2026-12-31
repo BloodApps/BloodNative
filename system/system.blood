@@ -1,0 +1,9 @@
+// Asking the system about itself.
+//
+// Empty for now: there is nothing to call yet.
+namespace system
+
+// `check.sh` refuses a file without a definition. Replace this with the first real test.
+test "system builds" {
+    assert true
+}
