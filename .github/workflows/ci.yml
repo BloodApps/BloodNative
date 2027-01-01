@@ -19,3 +19,10 @@ jobs:
     uses: BloodApps/.github/.github/workflows/blood-check.yml@main
     with:
       os: '["ubuntu-24.04", "windows-2025"]'
+
+  # The website: fails if site/app.json is incomplete or the template cannot build it.
+  site:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh site/build.sh "$RUNNER_TEMP/_site"
