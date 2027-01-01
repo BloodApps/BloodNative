@@ -41,6 +41,17 @@ The packages are meant for Linux, Windows, macOS, Android and iOS. `./check.sh` 
 
 This installs the pinned Blood compiler into `build/` and runs all checks. [CONTRIBUTING.md](CONTRIBUTING.md) says what you need and how changes get in.
 
+## Website
+
+The page for `bloodnative.bloodapps.org` (English and German) is built from [`site/app.json`](site/app.json) with the [website template of BloodTheme](https://github.com/BloodApps/BloodTheme/tree/main/web), at the commit named in [`site/build.sh`](site/build.sh). It is not online yet.
+
+```sh
+sh site/build.sh
+python3 -m http.server -d _site
+```
+
+Change `site/app.json` together with this README, so that both say the same about what exists.
+
 ## License
 
 [MIT](LICENSE)

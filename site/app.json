@@ -1,0 +1,61 @@
+{
+  "name": "BloodNative",
+  "status": "build",
+  "source": "https://github.com/BloodApps/BloodNative",
+  "en": {
+    "title": "One way to the device, for every app",
+    "description": "Packages for other apps, not an app of its own. BloodNative is meant to give apps written in Blood one way to use sound, secrets, the browser, files and folders. It has only just started.",
+    "features": [
+      {
+        "title": "Language of the system",
+        "text": "The one call there is so far. It answers on Android and iOS, checked in an emulator and a simulator, not on real devices. Other systems get an empty answer."
+      },
+      { "title": "Sound", "text": "Play and record sound.", "planned": true },
+      { "title": "Secrets", "text": "Keep keys and passwords in the key store of the system.", "planned": true },
+      { "title": "Browser", "text": "Open things in the browser.", "planned": true },
+      { "title": "Files and folders", "text": "Choose, read and write files and folders.", "planned": true }
+    ],
+    "requirements": [
+      "An app written in Blood",
+      "There is no release yet",
+      "To run the checks: Linux or Windows on an x86-64 processor with AVX2, or a Mac with Apple Silicon",
+      "Bash, curl and Clang 16 or newer, on Windows also the Microsoft build tools"
+    ],
+    "try": {
+      "steps": [
+        "Get the source.",
+        "Run the checks. They download the Blood compiler into the folder build/."
+      ],
+      "code": "git clone https://github.com/BloodApps/BloodNative\ncd BloodNative\n./check.sh"
+    },
+    "join": "Say which device feature your app needs first, or help to write one of the packages."
+  },
+  "de": {
+    "title": "Ein Weg zum Gerät, für jede App",
+    "description": "Pakete für andere Apps, keine eigene App. BloodNative soll Apps in Blood einen gemeinsamen Weg zu Ton, Geheimnissen, Browser, Dateien und Ordnern geben. Es hat gerade erst begonnen.",
+    "features": [
+      {
+        "title": "Sprache des Systems",
+        "text": "Der einzige Aufruf, den es bisher gibt. Er antwortet auf Android und iOS, geprüft in Emulator und Simulator, nicht auf echten Geräten. Andere Systeme bekommen eine leere Antwort."
+      },
+      { "title": "Ton", "text": "Ton abspielen und aufnehmen.", "planned": true },
+      { "title": "Geheimnisse", "text": "Schlüssel und Passwörter im Schlüsselbund des Systems aufbewahren.", "planned": true },
+      { "title": "Browser", "text": "Etwas im Browser öffnen.", "planned": true },
+      { "title": "Dateien und Ordner", "text": "Dateien und Ordner wählen, lesen und schreiben.", "planned": true }
+    ],
+    "requirements": [
+      "Eine App, die in Blood geschrieben ist",
+      "Es gibt noch kein Release",
+      "Für die Prüfungen: Linux oder Windows auf einem x86-64-Prozessor mit AVX2, oder ein Mac mit Apple Silicon",
+      "Bash, curl und Clang 16 oder neuer, unter Windows auch die Build-Werkzeuge von Microsoft"
+    ],
+    "try": {
+      "steps": [
+        "Hol dir den Quelltext.",
+        "Starte die Prüfungen. Sie laden den Blood-Compiler in den Ordner build/."
+      ],
+      "code": "git clone https://github.com/BloodApps/BloodNative\ncd BloodNative\n./check.sh"
+    },
+    "join": "Sag, welche Gerätefunktion deine App zuerst braucht, oder hilf, eines der Pakete zu schreiben."
+  }
+}

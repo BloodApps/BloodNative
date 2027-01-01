@@ -1,0 +1,9 @@
+// The website of BloodNative: static files built by site/build.sh, served by a Cloudflare Worker.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bloodnative",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./_site", "not_found_handling": "404-page" },
+  "previews": {},
+  "routes": [{ "pattern": "bloodnative.bloodapps.org", "custom_domain": true }]
+}
