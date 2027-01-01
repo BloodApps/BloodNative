@@ -38,15 +38,15 @@
         "do_not_enforce_on_create": false,
         "required_status_checks": [
           {
-            "context": "blood (ubuntu-24.04)",
+            "context": "blood / blood (ubuntu-24.04)",
             "integration_id": 15368
           },
           {
-            "context": "blood (windows-2025)",
+            "context": "blood / blood (windows-2025)",
             "integration_id": 15368
           },
           {
-            "context": "private data and commit format",
+            "context": "check / private data and commit format",
             "integration_id": 15368
           }
         ]
