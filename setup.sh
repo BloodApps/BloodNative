@@ -12,13 +12,13 @@ bin="$dir"
 case "$(uname -sm)" in
   "Linux x86_64")
     file="blood-$version-linux-x86_64.tar.gz"
-    sha256=6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b ;;
+    sha256=634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab ;;
   "Darwin arm64")
     file="blood-$version-macos-arm64.tar.gz"
-    sha256=67037f4b13d6e8eacfd9f320dac2a02f9f6fe393263bed06d02ba281db2d9ee1 ;;
+    sha256=302e8fa1c7cdf15822870f8c4577eb7fd1f4796f06beedba6f545f2ac55007ed ;;
   MINGW*" x86_64" | MSYS*" x86_64")
     file="blood-$version-windows-x86_64.zip"
-    sha256=096ab95093b94792736121437f43f5eed7a240d14030196c126db79dd1f6aa0b
+    sha256=cd2afe5aeeb4a63d72cf7800b27bb349a99b069ddbae7592852778dbf9fddbec
     bin="$dir/bin" ;;
   *) echo "setup.sh supports x86-64 Linux, a Mac with Apple Silicon, or Git Bash on x86-64 Windows, not $(uname -sm)." >&2; exit 1 ;;
 esac

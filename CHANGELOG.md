@@ -10,4 +10,8 @@ All notable changes to BloodNative are listed here. The format follows [Keep a C
 - `system.System.language()` gives the language of the system on Android and iOS, checked in an emulator and a simulator. An iOS app has to link CoreFoundation. Other systems give an empty string.
 - The sources of a website in English and German that says what the packages are for and how far they are. It is not online yet.
 
+### Changed
+
+- The packages are built with Blood 0.0.30 instead of 0.0.28. An app that uses them needs Blood 0.0.30.
+
 [Unreleased]: https://github.com/BloodApps/BloodNative/commits/main
