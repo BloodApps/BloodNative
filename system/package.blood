@@ -6,7 +6,8 @@ Package {
     // Keep `libs` and `frameworks` out of it: an iOS static library cannot carry them, so
     // the iOS app links CoreFoundation itself.
     ffi: .Some { value: Ffi {
-        symbols: ["bn_system_*"]
+        // `setenv` and `unsetenv` are for the Linux test only.
+        symbols: ["bn_system_*", "setenv", "unsetenv"]
         common: Link { c_sources: ["system.c"] }
     } }
 }

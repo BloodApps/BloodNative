@@ -8,7 +8,7 @@
     "features": [
       {
         "title": "Language of the system",
-        "text": "The one call there is so far. It answers on Android and iOS, checked in an emulator and a simulator, not on real devices. Other systems get an empty answer."
+        "text": "The one call there is so far. It answers on Android, iOS and Linux. Android and iOS are checked in an emulator and a simulator, not on real devices. Windows and macOS get an empty answer."
       },
       { "title": "Sound", "text": "Play and record sound.", "planned": true },
       { "title": "Secrets", "text": "Keep keys and passwords in the key store of the system.", "planned": true },
@@ -36,7 +36,7 @@
     "features": [
       {
         "title": "Sprache des Systems",
-        "text": "Der einzige Aufruf, den es bisher gibt. Er antwortet auf Android und iOS, geprüft in Emulator und Simulator, nicht auf echten Geräten. Andere Systeme bekommen eine leere Antwort."
+        "text": "Der einzige Aufruf, den es bisher gibt. Er antwortet auf Android, iOS und Linux. Android und iOS sind in Emulator und Simulator geprüft, nicht auf echten Geräten. Windows und macOS bekommen eine leere Antwort."
       },
       { "title": "Ton", "text": "Ton abspielen und aufnehmen.", "planned": true },
       { "title": "Geheimnisse", "text": "Schlüssel und Passwörter im Schlüsselbund des Systems aufbewahren.", "planned": true },
