@@ -16,11 +16,16 @@ pub extern service SystemC {
 pub service System {
     /// The language of the system as a BCP 47 tag such as `de-DE`, empty if unknown.
     ///
-    /// Only Android and iOS are asked so far: every other system, macOS included, gives an
-    /// empty string. Android gives the language of the device, not one the user chose for
-    /// this app alone. iOS gives the first of the languages the user prefers. A tag longer than 64 bytes gives an empty string, too.
+    /// Android, iOS and Linux answer. Windows and macOS give an empty string. Android gives the language of the device, not one the user chose for
+    /// this app alone. iOS gives the first of the languages the user prefers. A tag longer than 64 bytes gives
+    /// an empty string, too.
     ///
-    /// Both answers are checked in an emulator and a simulator, not on real devices.
+    /// Linux gives the language of the first of `LC_ALL`, `LC_MESSAGES` and `LANG` that is set
+    /// and not empty, without the codeset and the modifier: `de_DE.UTF-8` gives `de-DE`. `C`,
+    /// `POSIX` and a value that is not a language with an optional region give an empty string.
+    /// `LANGUAGE` is not read.
+    ///
+    /// Android and iOS are checked in an emulator and a simulator, not on real devices.
     fn language() -> str
 }
 
@@ -49,10 +54,64 @@ test "the double answers with its tag" {
 }
 
 // The answers of Android and iOS need an emulator or a simulator: the jobs in
-// .github/workflows/mobile.yml check them.
+// .github/workflows/mobile.yml check them. Linux reads the environment, so the tests here set it.
+
+/// The calls of the C library that change the environment, for the Linux test only.
+priv extern service Environment {
+    @target(os: "linux")
+    fn set(name: std.ffi.CStr, value: std.ffi.CStr, overwrite: i32) -> i32 = "setenv"
+    @target(os: "linux")
+    fn unset(name: std.ffi.CStr) -> i32 = "unsetenv"
+}
+
+/// Sets the three locale variables, where `""` is a variable that is set to nothing.
+priv fn locale(lc_all: std.ffi.CStr, lc_messages: std.ffi.CStr, lang: std.ffi.CStr) needs { Environment } {
+    let _ = Environment.set(c"LC_ALL", lc_all, 1)
+    let _ = Environment.set(c"LC_MESSAGES", lc_messages, 1)
+    let _ = Environment.set(c"LANG", lang, 1)
+}
+
+// One test for every case: the environment belongs to the whole process, so two tests
+// that change it could run into each other.
 @target(os: "linux")
-test "a system without an answer gives an empty language" {
-    provide { SystemC, System.Native } {
+test "Linux gives the language of the locale variables" {
+    provide { SystemC, System.Native, Environment } {
+        // The first variable that is not empty wins.
+        locale(c"de_DE.UTF-8", c"fr_FR.UTF-8", c"it_IT.UTF-8")
+        assert System.language() == "de-DE"
+        locale(c"", c"fr_FR.UTF-8", c"it_IT.UTF-8")
+        assert System.language() == "fr-FR"
+        locale(c"", c"", c"it_IT.UTF-8")
+        assert System.language() == "it-IT"
+
+        // A codeset and a modifier are cut off.
+        locale(c"", c"", c"ca_ES@valencia")
+        assert System.language() == "ca-ES"
+        locale(c"", c"", c"de_CH.ISO-8859-1@euro")
+        assert System.language() == "de-CH"
+        locale(c"", c"", c"eo")
+        assert System.language() == "eo"
+        locale(c"", c"", c"fil_PH")
+        assert System.language() == "fil-PH"
+        locale(c"", c"", c"es_419.UTF-8")
+        assert System.language() == "es-419"
+
+        // No language.
+        locale(c"C", c"", c"de_DE.UTF-8")
+        assert System.language() == ""
+        locale(c"", c"", c"C.UTF-8")
+        assert System.language() == ""
+        locale(c"", c"", c"POSIX")
+        assert System.language() == ""
+        locale(c"", c"", c"/usr/share/locale/de")
+        assert System.language() == ""
+        locale(c"", c"", c"de_Germany")
+        assert System.language() == ""
+        locale(c"", c"", c"")
+        assert System.language() == ""
+        let _ = Environment.unset(c"LC_ALL")
+        let _ = Environment.unset(c"LC_MESSAGES")
+        let _ = Environment.unset(c"LANG")
         assert System.language() == ""
     }
 }

@@ -17,13 +17,14 @@ It is for people who write apps in [Blood](https://blood-lang.org/) ([source](ht
 
 ## Systems
 
-The packages are meant for Linux, Windows, macOS, Android and iOS. `./check.sh` runs on Linux and Windows. macOS is [left out for now](https://github.com/BloodApps/BloodApps.github.io/issues/44). [Separate jobs](.github/workflows/mobile.yml) try the language call on phones:
+The packages are meant for Linux, Windows, macOS, Android and iOS. `./check.sh` runs on Linux and Windows and tries the language call on Linux. macOS is [left out for now](https://github.com/BloodApps/BloodApps.github.io/issues/44). [Separate jobs](.github/workflows/mobile.yml) try it on phones:
 
 | System | `system.System.language()` |
 |---|---|
 | Android | reads the language setting correctly in an emulator; not tried on a real device |
 | iOS | answers correctly in the Simulator; not tried on a real device. The app has to link CoreFoundation |
-| Linux, Windows, macOS | not written yet: gives an empty string |
+| Linux | reads `LC_ALL`, `LC_MESSAGES` and `LANG`, in this order |
+| Windows, macOS | not written yet: gives an empty string |
 
 ## What it cannot do yet
 
@@ -31,7 +32,7 @@ The packages are meant for Linux, Windows, macOS, Android and iOS. `./check.sh` 
 - It cannot store or read secrets.
 - It cannot open anything in a browser.
 - It cannot choose, read or write files and folders.
-- It cannot tell the language on Linux, Windows or macOS.
+- It cannot tell the language on Windows or macOS.
 
 ## Work on it
 
